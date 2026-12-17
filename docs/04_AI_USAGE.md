@@ -1,0 +1,35 @@
+# AI usage
+
+## Tools I used
+
+- **Claude Code (Claude Opus 5.5) in VS Code:** read the brief, profiled the data, wrote the backend, engine, tests, frontend and first drafts of these docs. The full session is exported in `05_ai_transcripts/`.
+- [FILL IN any other tools you used, e.g. ChatGPT for a second opinion, or "none"]
+
+## My most important prompts (copied exactly) and what came back
+
+1. `please read the requirements of the project i need to create and make a plan to create the project`
+   → A plan: a probabilistic score (expected share of planned value built), supplier delay from history, a chase list ranked by value, back-test at 1 Nov, and a 7-day schedule.
+2. `i need to complete it in 24 hrs what all should i uplaod so as to make it completed full furnished keeping all requiremnets in mind and aslo the marks so as to standout and score high than other and get shortlisted`
+   → A checklist of every file to submit mapped to the marking scheme, and an hour-by-hour plan that put the score engine, back-test, tests and the bonus inbox first.
+3. `create it inside desktop / frist name : Shreeya / last name :- Kumari / track is full_stack and yes i have docker`
+   → It built the app. It also found that Docker was **not** actually installed (a dangling link), so it added a no-Docker start script and tested the Postgres path against a local Postgres instead.
+4. [FILL IN any later prompts you send, e.g. asking for changes after reviewing the screens]
+
+## Times the AI was wrong, and how it was caught
+
+Every one of these was caught by a check, not by trusting the output:
+
+1. **"Duplicate" build rows.** The first data profile flagged 44 identical rows in `production_actuals` as duplicates. Before deleting them, they were checked against order quantities: with them kept, built never exceeds what the customer ordered. They are catch-up builds. Deleting them would have hidden 2,460 November units.
+2. **First back-test said 0% for November** (actual 50%). Free-stock parts (screws, labels) had been modelled as a finite pool. The data shows they have no POs and are refilled weekly, so they never limit a build.
+3. **Still 26% vs 50%.** Tracing one line (SO-128) showed parts received and passed on 22 Oct, but the stock snapshot had no row. The AI had trusted the snapshot. Rebuilding stock from receipts minus builds matched the snapshot on 2,433 of 2,434 rows and fixed the gap (→ 41%).
+4. **Its own rejection logic created false shortages.** It shrank every PO by the average 1.5% rejection, so a PO for exactly 3,700 could never cover a need of 3,700. Caught by reading the worst-predicted lines one by one.
+5. **Numbers didn't agree on screen.** The first month view showed "Built ₹2.2 Cr" in one tile and "Already built ₹3.03 Cr" in the header (fully-built lines vs built value). Caught from a screenshot; the split was redefined so the four tiles add up exactly to the plan, and a test now checks it.
+6. **Overclaiming in its own docs.** The first parameter write-up said approvals are "treated as stuck past 95% of history"; the code actually uses "fewer than 5 longer past waits". The doc was corrected to match the code.
+
+## Roughly how much was AI-written vs written or heavily edited by me
+
+[FILL IN honestly, e.g. "About 90% of the code and the first drafts of the docs were AI-written. I directed the scope, reviewed every screen, checked the numbers against the data and edited the docs."]
+
+## What I would prompt differently next time
+
+[FILL IN in your own words. Suggestions: ask for the back-test and a hindsight check *before* building any UI; ask the AI to list its assumptions about each table up front so wrong ones (like trusting the snapshot) surface earlier.]

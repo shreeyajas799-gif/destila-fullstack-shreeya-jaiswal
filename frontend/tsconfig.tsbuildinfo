@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/api.ts","./src/fmt.ts","./src/main.tsx","./src/components/bits.tsx","./src/components/daychart.tsx","./src/pages/backtest.tsx","./src/pages/chase.tsx","./src/pages/dataissues.tsx","./src/pages/explore.tsx","./src/pages/inbox.tsx","./src/pages/overview.tsx","./src/pages/whatif.tsx"],"version":"5.8.3"}
