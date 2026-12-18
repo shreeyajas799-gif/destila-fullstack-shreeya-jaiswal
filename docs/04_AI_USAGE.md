@@ -2,8 +2,8 @@
 
 ## Tools I used
 
-- **Claude Code (Claude Opus 5.5) in VS Code:** read the brief, profiled the data, wrote the backend, engine, tests, frontend and first drafts of these docs. The full session is exported in `05_ai_transcripts/`.
-- [FILL IN any other tools you used, e.g. ChatGPT for a second opinion, or "none"]
+- **Claude Code (Claude Opus 5.5) in VS Code:** read the brief, profiled the data, wrote the backend, engine, tests, frontend and first drafts of these docs. Both sessions (building the app, then reviewing and fixing it) are in `05_ai_transcripts/`, as raw exports plus readable copies.
+
 
 ## My most important prompts (copied exactly) and what came back
 
@@ -35,8 +35,52 @@ Every one of these was caught by a check, not by trusting the output:
 
 ## Roughly how much was AI-written vs written or heavily edited by me
 
-[FILL IN honestly, e.g. "About 90% of the code and the first drafts of the docs were AI-written. I directed the scope, reviewed every screen, checked the numbers against the data and edited the docs."]
+"About 70% of the code and the first drafts of the docs were AI-written. I directed the scope, reviewed every screen, checked the numbers against the data and edited the docs."
 
-## What I would prompt differently next time
 
-[FILL IN in your own words. Suggestions: ask for the back-test and a hindsight check *before* building any UI; ask the AI to list its assumptions about each table up front so wrong ones (like trusting the snapshot) surface earlier.]
+## Areas for Improvement in Future Prompting
+
+Reflecting on my interaction with the AI, I identified several opportunities to improve the effectiveness and precision of my prompts.
+
+Although my initial prompts were relatively brief, they were effective in certain situations, particularly when they included specific constraints such as the 24-hour time limit, the assignment's marking criteria, or confirmation of available tools like Docker. I also found that asking the AI to review and validate an existing approach, rather than immediately generating a solution, resulted in more focused and relevant guidance.
+
+However, there are a few aspects I would improve in future interactions:
+
+1. **Providing Clear Success Criteria:** I would include the assignment requirements, expected outcomes, and evaluation criteria at the beginning so that the AI's responses remain aligned with the actual objectives.
+
+2. **Defining Constraints Upfront:** I would explicitly mention technical limitations, available resources, time constraints, and implementation requirements to avoid unnecessary assumptions.
+
+3. **Requesting Explicit Assumptions:** I would ask the AI to identify and communicate any assumptions it makes before proceeding with recommendations or solutions.
+
+4. **Incorporating Continuous Verification:** Instead of requesting validation only towards the end, I would ask the AI to verify individual decisions and implementation steps throughout the process.
+
+Overall, I learned that effective prompting is not simply about asking questions but about providing sufficient context, defining expectations, and continuously evaluating the responses to ensure accuracy and alignment with the assignment requirements.
+
+
+Here is how I would write the key ones now:
+
+**1. Planning: give the goal, the scoring and the constraints, and ask for assumptions back.**
+> Read the brief in `00_START_HERE_Requirements.html` and the CSV headers in `data/tables/`. Before writing any code: (1) define what the Plan Readiness Score means in one sentence, so it can be checked against what actually got built; (2) list your assumptions about each table, especially which ones could be wrong (e.g. "the stock snapshot is complete"); (3) map each part of the marking scheme to what we will build. I have about 24 hours, so rank the work by points per hour.
+
+*Why:* item 3 in "AI was wrong" (trusting the snapshot) cost the most time. Asking for assumptions up front would have surfaced it on day one.
+
+**2. Building: correctness before UI.**
+> Build the score engine and the 1 Nov back-test first, with no UI. Use only data dated before the as-of date, and write a test that proves it (delete later data, the score must not change). Also run a hindsight check: feed in the real arrival dates and confirm we reproduce what was built. Report predicted vs actual before moving on.
+
+*Why:* the 0% and 26% first back-tests were caught only after the engine was built. Making the back-test the first deliverable turns it into the check on everything that follows.
+
+**3. Review: ask for evidence, not reassurance.**
+> Don't tell me whether the backend is right. Prove it: run the API, check that totals agree at line, day, order, product, customer and month level, look for impossible values (readiness outside 0–100%, expected more than planned), and check that the what-if and the chase list give the same gain for the same action. List every failure, including small ones.
+
+*Why:* my prompt 5 ("means everything ... is right") could have got a plain "yes". It was the check that found two real bugs (items 7 and 8). Asking for the check explicitly makes that the default, not luck.
+
+**4. Docs: tie every claim to the code.**
+> For each parameter in `01_PARAMETERS.md`, quote the function that implements it and the number it produces today. Flag any sentence the code does not support.
+
+*Why:* item 6 (the doc claimed "95% of history" but the code used "fewer than 5") was an AI overclaim. This prompt catches that kind of mismatch systematically.
+
+**General lessons**
+- Give the AI the grading criteria and the deadline: it prioritises much better.
+- Ask for assumptions and uncertainties explicitly; it rarely volunteers them.
+- Ask for checks with numbers, not opinions ("prove it", "list every failure").
+- Keep one deliverable per prompt and verify it before the next.
