@@ -13,9 +13,9 @@ export function DayChart({ s, onDay, height = 260 }: { s: Summary; onDay: (d: st
   const max = niceMax(Math.max(...days.map((d) => d.planned_value), 1));
   const W = 1000;
   const H = height;
-  const padL = 70, padB = 34, padT = 10;
+  const padL = 70, padR = 24, padB = 34, padT = 10;  // padR keeps the last date label inside the chart
   const plotH = H - padB - padT;
-  const bw = (W - padL) / days.length;
+  const bw = (W - padL - padR) / days.length;
   const y = (v: number) => padT + plotH - (v / max) * plotH;
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * max);
   const asOf = s.as_of;
@@ -25,7 +25,7 @@ export function DayChart({ s, onDay, height = 260 }: { s: Summary; onDay: (d: st
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Planned value per day by status">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={padL} x2={W} y1={y(t)} y2={y(t)} stroke="#e7e5e4" />
+            <line x1={padL} x2={W - padR} y1={y(t)} y2={y(t)} stroke="#e7e5e4" />
             <text x={padL - 8} y={y(t) + 4} textAnchor="end" fontSize="13" fill="#5e5e5e">
               {inr(t, 2)}
             </text>

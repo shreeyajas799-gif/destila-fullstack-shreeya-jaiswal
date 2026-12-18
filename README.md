@@ -30,7 +30,7 @@ Open http://localhost:8080 (API on http://localhost:8000/docs). Postgres, the AP
 **Tests:**
 
 ```bash
-cd backend && pip install -r requirements.txt && python -m pytest -q   # 23 tests
+cd backend && pip install -r requirements.txt && python -m pytest -q   # 25 tests
 ```
 
 ## What is where

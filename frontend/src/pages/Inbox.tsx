@@ -72,6 +72,9 @@ export default function Inbox(_: { route: Route; go: Go }) {
           );
         })}
       </div>
+      <p className="small muted" style={{ margin: "6px 2px 0" }}>
+        A product line waiting on several parts shows up in each of their stages, so the stage values overlap and add up to more than the total value at risk below.
+      </p>
 
       <div className="card mt">
         <div className="row">

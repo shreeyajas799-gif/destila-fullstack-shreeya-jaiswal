@@ -32,3 +32,17 @@ def test_bad_inputs_are_rejected(client):
     assert client.get("/api/summary?month=2030-01").status_code == 400
     assert client.get("/api/summary?as_of=2026-09-01").status_code == 400
     assert client.get("/api/line/NOPE").status_code == 404
+
+
+def test_every_chase_action_has_a_gain(client):
+    # Every row is re-simulated, so none shows "–" and none is wrongly tagged "also needs other parts".
+    for month in ["2026-12", "2027-01"]:
+        chase = client.get(f"/api/chase?month={month}&limit=500").json()
+        assert chase and all(c["value_unlocked"] is not None and c["score_gain_pts"] is not None for c in chase)
+        gains = [c["value_unlocked"] for c in chase]
+        assert gains == sorted(gains, reverse=True)   # ranked by value brought back
+
+
+def test_line_counts_split_cleanly(client):
+    k = client.get("/api/summary").json()["kpi"]
+    assert k["lines_built"] + k["lines_on_track"] + k["lines_at_risk"] + k["lines_unlikely"] == k["lines"]

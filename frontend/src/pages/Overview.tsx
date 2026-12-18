@@ -52,7 +52,9 @@ export default function Overview({ route, go }: { route: Route; go: Go }) {
               <div key={st} className="tile click" onClick={() => go({ page: "explore", kind: "status", id: st })}>
                 <small><i className="dot" style={{ background: STATUS_COLOR[st] }} /> {st} <span className="muted">· {STATUS_HELP[st]}</span></small>
                 <strong>{inr(byStatus[st].value, 1)}</strong>
-                <span className="sub">{st === "Built" ? `${num(k.built_qty)} pcs on ${byStatus[st].n} lines` : `still to build on ${byStatus[st].n} lines`}</span>
+                <span className="sub">{st === "Built"
+                  ? `${num(k.built_qty)} pcs · ${k.lines_built} lines done${byStatus[st].n > k.lines_built ? `, ${byStatus[st].n - k.lines_built} part-built` : ""}`
+                  : `still to build on ${byStatus[st].n} lines`}</span>
               </div>
             ))}
           </div>

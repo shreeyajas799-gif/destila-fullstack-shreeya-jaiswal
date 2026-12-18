@@ -448,10 +448,11 @@ def _blockers(t, blocker, supply, units, pending, lines):
     return pd.DataFrame(rows).sort_values("value_held", ascending=False).reset_index(drop=True)
 
 
-def _marginal_gains(r: Run, t, bom, stock, units_by_so, sims, n, end_day, top=60):
-    """For the top blockers: how much expected value comes back if this part were here today?"""
+def _marginal_gains(r: Run, t, bom, stock, units_by_so, sims, n, end_day):
+    """For every blocker: how much expected value comes back if this part were here today?
+    Each one re-simulates only its own order, so doing all of them is cheap (~0.1 s a month)."""
     gains = []
-    for row in r.blockers.head(top).itertuples():
+    for row in r.blockers.itertuples():
         g, out = sims[row.so_id]
         base = sum(f.mean() * ln.remaining * ln.unit_price for ln, (f, _, _) in zip(g.itertuples(), out) if ln.scored)
         extra = {row.rm_code: Unit("fix", row.so_id, row.rm_code, float(row.need or 0) + 1e9, "whatif",
@@ -459,6 +460,6 @@ def _marginal_gains(r: Run, t, bom, stock, units_by_so, sims, n, end_day, top=60
         out2 = simulate_order(g, bom, stock[row.so_id], units_by_so.get(row.so_id, []), n, end_day, extra=extra)
         new = sum(f.mean() * ln.remaining * ln.unit_price for ln, (f, _, _) in zip(g.itertuples(), out2) if ln.scored)
         gains.append(max(new - base, 0.0))
-    r.blockers["value_unlocked"] = gains + [np.nan] * (len(r.blockers) - len(gains))
+    r.blockers["value_unlocked"] = gains
     total = r.lines[r.lines.scored].planned_value.sum()
     r.blockers["score_gain_pts"] = r.blockers.value_unlocked / total * 100 if total else 0
