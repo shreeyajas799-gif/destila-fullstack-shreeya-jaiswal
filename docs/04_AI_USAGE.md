@@ -7,18 +7,91 @@
 
 ## My most important prompts (copied exactly) and what came back
 
-1. `please read the requirements of the project i need to create and make a plan to create the project`
-   → A plan: a probabilistic score (expected share of planned value built), supplier delay from history, a chase list ranked by value, back-test at 1 Nov, and a 7-day schedule.
-2. `i need to complete it in 24 hrs what all should i uplaod so as to make it completed full furnished keeping all requiremnets in mind and aslo the marks so as to standout and score high than other and get shortlisted`
-   → A checklist of every file to submit mapped to the marking scheme, and an hour-by-hour plan that put the score engine, back-test, tests and the bonus inbox first.
-3. `create it inside desktop / frist name : Shreeya / last name :- Kumari / track is full_stack and yes i have docker`
-   → It built the app. It also found that Docker was **not** actually installed (a dangling link), so it added a no-Docker start script and tested the Postgres path against a local Postgres instead.
-4. `see the requirements of the project that needs to be submitted and match the requirements that need to be done gaps and score whether it is a strong assignemnt that can standout`
-   → A requirement-by-requirement gap table and a points estimate. It found that the transcript folder was empty, the video was missing, `[FILL IN]`s were left, the repo name didn't match, and Docker was untested.
-5. `means everyhting that needs to be done on backend side is right the readniss score and all the functionaliyt`
-   → Instead of just saying yes, it ran the API and checked that totals agree at every level, that no line had an impossible value, and that what-if matched the chase list. That found the two problems in items 7 and 8 below.
-6. `yes fix the issues i will install docker meanwhile make the project worth of getting shortlisted`
-   → Fixed both, added 2 tests (25 now), fixed a clipped chart label and an Inbox total that looked inconsistent.
+
+The following are the key prompts I used during the development process, along with a summary of the AI's responses and the actions taken.
+
+### 1. Understanding the Requirements and Planning the Project
+
+**Prompt:**
+> please read the requirements of the project i need to create and make a plan to create the project
+
+**AI Response:**
+
+The AI analysed the project requirements and proposed a structured implementation plan. This included:
+- Developing a probabilistic readiness score based on the expected share of planned production value completed.
+- Estimating supplier delays using historical data.
+- Generating a priority-based chase list ranked by production value.
+- Performing a backtest using 1 November as the reference date.
+- Creating a 7-day production schedule.
+
+### 2. Planning Development Within the Available Time
+
+**Prompt:**
+> i need to complete it in 24 hrs what all should i uplaod so as to make it completed full furnished keeping all requiremnets in mind and aslo the marks so as to standout and score high than other and get shortlisted
+
+**AI Response:**
+
+The AI provided a comprehensive submission checklist, mapping the required deliverables to the assignment's evaluation criteria. It also created an hour-by-hour development plan, prioritising the core readiness score engine, historical backtesting, automated tests, and the bonus supplier inbox functionality.
+
+### 3. Project Setup and Environment Configuration
+
+**Prompt:**
+> create it inside desktop / frist name : Shreeya / last name :- Kumari / track is full_stack and yes i have docker
+
+**AI Response:**
+
+The AI proceeded with the application setup using the provided project details and the Full Stack development track.
+
+During environment verification, it discovered that Docker was not properly installed despite the initial confirmation. Rather than blocking development, it implemented an alternative startup script that did not require Docker and successfully tested the PostgreSQL integration using a locally available PostgreSQL instance.
+
+### 4. Requirement Validation and Assignment Evaluation
+
+**Prompt:**
+> see the requirements of the project that needs to be submitted and match the requirements that need to be done gaps and score whether it is a strong assignemnt that can standout
+
+**AI Response:**
+
+The AI performed a requirement-by-requirement assessment of the implementation and prepared a gap analysis against the assignment specifications.
+
+It identified several incomplete submission items and areas requiring attention:
+- The AI transcript folder was empty.
+- The project demonstration video was missing.
+- Placeholder `[FILL IN]` sections remained in the documentation.
+- The repository name did not match the expected naming convention.
+- Docker functionality had not yet been verified.
+
+### 5. Backend Functionality and Readiness Score Verification
+
+**Prompt:**
+> means everyhting that needs to be done on backend side is right the readniss score and all the functionaliyt
+
+**AI Response:**
+
+Instead of providing a simple confirmation, the AI performed practical backend verification by running the API and checking the consistency of the application's calculations and business logic.
+
+The verification covered:
+- Consistency of totals across different levels of the application.
+- Validation of production line values to identify impossible or invalid values.
+- Consistency between the what-if analysis results and the generated supplier chase list.
+
+This verification uncovered two issues in items 7 and 8, which were subsequently addressed.
+
+### 6. Fixing Identified Issues and Improving the Application
+
+**Prompt:**
+> yes fix the issues i will install docker meanwhile make the project worth of getting shortlisted
+
+**AI Response:**
+
+The AI addressed the two issues identified during backend verification and made additional improvements to the application.
+
+The changes included:
+- Fixing the two identified functional issues.
+- Adding two additional automated tests, increasing the total test count to 25.
+- Correcting a chart label that was being clipped in the interface.
+- Fixing an inconsistency in the supplier Inbox total.
+
+These changes improved the application's functional reliability, data consistency, and overall presentation.
 
 ## Times the AI was wrong, and how it was caught
 
